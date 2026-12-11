@@ -883,7 +883,7 @@
 
   // ---------- remote config (S7, migration 0035) ----------
   // Mirrors supabase/functions/_shared/remote-config.js; the server checks everything again.
-  var REMOTE_FEATURES = ['sync', 'team', 'coach', 'survey']; // the build's FEATURES (BenchPilot-Extension/lib/config.js)
+  var REMOTE_FEATURES = ['sync', 'team', 'coach', 'survey', 'matchcard']; // the build's FEATURES (BenchPilot-Extension/lib/config.js)
   var SITE_PREFIX = 'https://justasknick.github.io/benchpilot-site/';
   var SEVERITIES = ['info', 'warning', 'critical'];
   var MAX_ANNOUNCEMENTS = 5;
