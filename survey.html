@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick survey – BenchPilot</title>
+<meta name="description" content="Five quick questions about BenchPilot. Two minutes, no name or email.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8f7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17141f" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="assets/logo-target.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="mark" href="index.html" aria-label="BenchPilot home"><img src="assets/logo-target.svg" alt="" width="28" height="28"><span>BenchPilot</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span></button>
+    <div class="nav-menu" id="nav-menu">
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html#how">Product</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="index.html#teams">Teams</a>
+        <a href="security.html">Security</a>
+        <a href="help/index.html">Help</a>
+      </nav>
+      <div class="nav-end">
+        <a class="nav-signin" href="https://justasknick.github.io/benchpilot-app/">Sign in</a>
+        <a class="btn btn-y btn-sm" href="https://chromewebstore.google.com/detail/benchpilot-recruiter-lead/apmkfnppjohjoiacehfjehcegldkkami">Add to Chrome</a>
+      </div>
+    </div>
+  </div>
+  <script src="assets/nav.js" defer></script>
+</header>
+<main id="main" class="legal"><div class="wrap narrow">
+
+<h1>Help us make BenchPilot better</h1>
+<p class="meta">Five quick questions, about two minutes. Only the first one is needed. Your answers are sent without your name or email, so please don't type personal details.</p>
+
+<form id="survey" class="bye" novalidate>
+  <fieldset>
+    <legend>1. How often do you use BenchPilot?</legend>
+    <label><input type="radio" name="often" value="Every working day"> Every working day</label>
+    <label><input type="radio" name="often" value="A few times a week"> A few times a week</label>
+    <label><input type="radio" name="often" value="Rarely"> Rarely</label>
+    <label><input type="radio" name="often" value="I have stopped using it"> I have stopped using it</label>
+  </fieldset>
+  <fieldset>
+    <legend>2. What helps you most? <span class="opt">(pick any)</span></legend>
+    <label><input type="checkbox" name="helps" value="Saving recruiters from LinkedIn"> Saving recruiters from LinkedIn automatically</label>
+    <label><input type="checkbox" name="helps" value="Jobs for your bench"> Jobs for your bench (matches)</label>
+    <label><input type="checkbox" name="helps" value="Email drafts"> One-click email drafts</label>
+    <label><input type="checkbox" name="helps" value="Vendor book"> My vendor book</label>
+    <label><input type="checkbox" name="helps" value="Today plan"> Today's plan</label>
+    <label><input type="checkbox" name="helps" value="Hotlist"> Hotlist builder</label>
+  </fieldset>
+  <label class="bye-l" for="missing">3. What is missing, confusing or annoying? <span class="opt">(optional)</span></label>
+  <textarea id="missing" maxlength="600" rows="4"></textarea>
+  <fieldset>
+    <legend>4. Would you pay for BenchPilot? <span class="opt">(optional)</span></legend>
+    <label><input type="radio" name="pay" value="Yes, it is worth paying for"> Yes, it's worth paying for</label>
+    <label><input type="radio" name="pay" value="Maybe, if it had more"> Maybe, if it had what I need</label>
+    <label><input type="radio" name="pay" value="No, only if it is free"> No, I'd only use it free</label>
+  </fieldset>
+  <div id="pay-more" class="why-more" hidden>
+    <label class="bye-l" for="pay-text">What would make it worth paying for? <span class="opt">(optional)</span></label>
+    <input type="text" id="pay-text" maxlength="300" autocomplete="off">
+  </div>
+  <label class="bye-l" for="nps">5. How likely are you to recommend BenchPilot to another recruiter? <span class="opt">(0 = not at all, 10 = very likely; optional)</span></label>
+  <select id="nps">
+    <option value="">Choose a number</option>
+    <option>10</option><option>9</option><option>8</option><option>7</option><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option><option>0</option>
+  </select>
+  <button class="btn btn-p btn-lg" type="submit" id="survey-send">Send</button>
+  <p class="rp-msg" id="survey-msg" role="status" aria-live="polite"></p>
+</form>
+<div class="callout" id="survey-done" hidden><p><strong>Thank you.</strong> We read every answer. Want to talk to the founder about your work? Write to us on the <a href="contact.html">Contact page</a>.</p></div>
+
+</div></main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="mark" href="index.html"><img src="assets/logo-target.svg" alt="" width="28" height="28"><span>BenchPilot</span></a>
+      <p>The Chrome extension for bench sales recruiters and US IT staffing teams.</p>
+      <a class="btn btn-y btn-sm" href="https://chromewebstore.google.com/detail/benchpilot-recruiter-lead/apmkfnppjohjoiacehfjehcegldkkami">Add to Chrome, free</a>
+    </div>
+    <nav class="foot-col" aria-label="Product"><b>Product</b><a href="index.html#how">How it works</a><a href="pricing.html">Pricing</a><a href="index.html#teams">Teams</a><a href="https://chromewebstore.google.com/detail/benchpilot-recruiter-lead/apmkfnppjohjoiacehfjehcegldkkami">Chrome Web Store</a></nav>
+    <nav class="foot-col" aria-label="Help"><b>Help</b><a href="guide/index.html">Playbook</a><a href="help/index.html">Help centre</a><a href="contact.html">Contact us</a></nav>
+    <nav class="foot-col" aria-label="Trust"><b>Trust</b><a href="security.html">Security</a><a href="privacy.html">Privacy</a><span>Never clicks or messages on LinkedIn.</span></nav>
+    <nav class="foot-col" aria-label="Legal"><b>Legal</b><a href="terms.html">Terms</a><a href="refund.html">Refund policy</a><a href="shipping.html">Shipping &amp; delivery</a></nav>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 BenchPilot</span><span>Not affiliated with LinkedIn Corporation. LinkedIn is a trademark of its owner.</span></div>
+</footer>
+<script src="assets/survey.js"></script>
+</body>
+</html>
