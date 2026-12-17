@@ -38,7 +38,77 @@
 <main id="main" class="legal"><div class="wrap narrow">
 <p class="eyebrow">Changelog</p>
 <h1>What’s new in BenchPilot</h1>
-<p class="lead">Every release of the Chrome extension, newest first. 24 releases since 30 September 2026.</p>
+<p class="lead">Every release of the Chrome extension, newest first. 30 releases since 30 September 2026.</p>
+<section class="log-ver" id="v1-25-0">
+<h2>Version 1.25.0 <time datetime="2026-12-17">17 December 2026</time></h2>
+<h3>Added</h3>
+<ul>
+<li><strong>City and State for consultants, and &quot;Only some locations&quot; for relocation.</strong> The consultant form now has a City box and a US State list (saved as &quot;Dallas, TX&quot;, as before). &quot;Willing to relocate&quot; has a new choice, <strong>Only some locations</strong>, where you list up to 10 cities with their state; onsite posts in those states then match, as well as the consultant's own state and remote posts. The hotlist and pitch emails say &quot;open to relocate to TX, NC&quot;. &quot;Authorised until&quot; and &quot;Visa note&quot; are still there, folded under <strong>More visa details (optional)</strong>. Thanks to the user who asked for this.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>The ⋯ menu in the LinkedIn panel is no longer cut off.</strong> On a narrow panel its left side was hidden (the account line and the clock label were cut). It now always fits inside the panel, and long lines wrap.</li>
+<li><strong>Job titles written as hashtags now read normally.</strong> A post titled &quot;#GCP #DevOps #Engineer&quot; shows as &quot;GCP DevOps Engineer&quot;; tags like #hiring or #c2c are left out, and &quot;#DataEngineer&quot; becomes &quot;Data Engineer&quot;. Titles saved before this update show cleaned up too (nothing in your saved data is changed). Thanks to the user who reported it.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>The extension now tells the server which version it is when it checks your account (only the version number, for example 1.24.2), so the admin dashboard can count users by version. Nothing about your leads or consultants is sent.</li>
+</ul>
+</section>
+<section class="log-ver" id="v1-24-2">
+<h2>Version 1.24.2 <time datetime="2026-12-11">11 December 2026</time></h2>
+<h3>Added</h3>
+<ul>
+<li><strong>See a new match the moment it appears.</strong> When a post you scroll past on LinkedIn is a strong match (75% or more) for one of your consultants, a small card slides out next to the BenchPilot button: the match score, the role, which consultant fits and the city. <strong>Open</strong> shows it in the panel, under <strong>On this page</strong>, with Draft email ready. The card goes away by itself after 6 seconds (it stays while your mouse is on it), shows at most once every 2 minutes and once per requirement, and never while the panel is open. Turn it off in Settings → Match highlights. Still no desktop notifications and no sounds.</li>
+</ul>
+</section>
+<section class="log-ver" id="v1-24-1">
+<h2>Version 1.24.1 <time datetime="2026-12-10">10 December 2026</time></h2>
+<h3>Added</h3>
+<ul>
+<li><strong>Tell us what to build next, in one tap.</strong> Once BenchPilot has collected 10 requirements for you, a small amber card at the top of <strong>For you</strong> asks three quick questions: how useful BenchPilot is, what we should improve first, and whether you would pay for it. Each answer is one tap, nothing to type and no new page. The first answer is sent straight away, anonymously (no account, no email, nothing from your book). <strong>Not now</strong> hides the card for 2 days (after the third time it stays away), <strong>Skip</strong> jumps a question, and at the end <strong>Tell us more</strong> opens the feedback form if you want to write. The card ends on 31 Dec 2026.</li>
+</ul>
+</section>
+<section class="log-ver" id="v1-24-0">
+<h2>Version 1.24.0 <time datetime="2026-12-07">7 December 2026</time></h2>
+<h3>Changed</h3>
+<ul>
+<li><strong>New blue icon.</strong> The toolbar and store icon is the blue target mark, to match the new look.</li>
+<li><strong>A cleaner, calmer look.</strong> BenchPilot is now white and blue. The purple header bands on the LinkedIn panel, the popup, the dashboard and every page are white with a thin line, the numbers are dark on soft grey tiles, and blue marks only the things you click (buttons, links, the selected page). Dark mode uses the same blue. Nothing moved and every setting keeps its value; this is the first step of the simplification plan (fewer options per screen comes next).</li>
+<li><strong>Simpler Settings.</strong> Settings opens on the 10 things most people change (you and your signature, email, LinkedIn, alerts, look, sync, backup, plan, help, report a bug). The rest (templates, recruiter filter, how I work, error reports, export, fix my data, privacy, team, shortcuts) is one click away under <strong>Show advanced settings</strong>, and BenchPilot remembers your choice. Nothing was removed, and a link to an advanced section still opens it.</li>
+<li><strong>A simpler LinkedIn panel.</strong> Two tabs instead of four: <strong>For you</strong> (the jobs that fit your bench) and <strong>My book</strong> (Requirements, Vendors and Bench behind one small switch). When a post that fits your bench is on the page you are reading, it shows first under <strong>On this page</strong>, with its Draft email button. The header keeps one number, follow-ups due; the clock and Open the dashboard moved into the More menu. The narrow rail still shows all three numbers.</li>
+<li><strong>A calmer dashboard.</strong> The menu has the five pages you use every day (Today, Requirements, Submissions, Bench, Vendors), then <strong>Tools</strong> and Settings. Tools gathers the things you need now and then, one card each: Insights, Import, Export, the rate book and margin calculator, placements and invoices, the hotlist, Paste a requirement and Fix my data. Each opens where it always did, and old links still work. On Today the time zones are one line under the date and the three numbers are a slim row, so Today's plan comes first.</li>
+<li><strong>A three-step start.</strong> The welcome page is now three steps: sign in, add your first consultant, open LinkedIn. The questions about you (role, bench size, C2C or W2, your email signature, how you heard of BenchPilot) are optional, folded away on the last screen, and anything you fill in is kept even if you leave straight for LinkedIn. The one-minute intro is still there from Help → Replay the welcome tour.</li>
+<li><strong>One clear next step in the popup.</strong> Away from LinkedIn, the blue button is now <strong>Open LinkedIn</strong>, where BenchPilot does its work.</li>
+</ul>
+</section>
+<section class="log-ver" id="v1-23-0">
+<h2>Version 1.23.0 <time datetime="2026-12-07">7 December 2026</time></h2>
+<h3>Added</h3>
+<ul>
+<li><strong>Never lose your book.</strong> Your synced book (or account backup) can only be opened on a new computer with your recovery code, and we can't reset it. So BenchPilot now makes sure you really have it (spec):</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>Settings are easier to find.</strong> Settings now has seven groups, and you see one group at a time: <strong>Me and my signature</strong>, <strong>Email</strong>, <strong>On LinkedIn</strong>, <strong>My work</strong>, <strong>Look</strong>, <strong>Data and privacy</strong> and <strong>Account and help</strong>. Each group says in one line what is inside. <strong>Pause BenchPilot on LinkedIn</strong>, <strong>Save every recruiter I scroll past</strong> and the <strong>side-dock</strong> switch are now together under <strong>On LinkedIn</strong> (Pause comes first, on its own tile). Backup, sync, export, Fix my data, error reports and privacy are all under <strong>Data and privacy</strong>. Every setting is still there, once, and keeps its saved value; links to a setting still open the right place. The drawer's Settings use the same words: <strong>Open drafts in</strong> and <strong>Your name</strong>.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>Open in Outlook now opens the Outlook you use.</strong> Settings (drawer and Options) let you choose <strong>Outlook on the web</strong> or the <strong>Outlook desktop app</strong>. The web choice opens the Outlook web draft as before; the app choice opens the draft in the Outlook installed on your computer (it must be your default email app). A very long draft sent to an email app is also copied, so you can paste the full text if the app cuts it short. A browser cannot tell which Outlook someone uses, so it is a choice. The drawer Settings now also offer <strong>Mail app</strong> (your default email app), as the Options page already did.</li>
+</ul>
+</section>
+<section class="log-ver" id="v1-22-0">
+<h2>Version 1.22.0 <time datetime="2026-12-02">2 December 2026</time></h2>
+<h3>Added</h3>
+<ul>
+<li><strong>E-3 visa (Australia)</strong> is now a work-authorisation type: pick <strong>E-3 (Australia)</strong> for a consultant, and &quot;E3&quot;, &quot;E-3&quot; or &quot;E 3&quot; in a visa note reads as E-3. A requirement that lists E-3 is tagged with it and matches E-3 consultants; a requirement whose list leaves E-3 out hides them, as it does for any other visa. (N52, #453)</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li><strong>The browser's Back button works in BenchPilot.</strong> In the dashboard, Back closes the open requirement, consultant, submission or vendor panel and keeps you on the page; Forward or a reload opens it again. If the panel has unsaved changes, you are asked first. A page you reached from Today (or another link) keeps its filters in the address and shows <strong>← Back to Today</strong> next to its title. In the LinkedIn drawer, a new <strong>←</strong> button at the top (and <strong>Alt+←</strong>) takes you back to the tab, filter, search and open card you came from; LinkedIn's own Back button is not touched. In the team web app, Back no longer bounces you forward to Today. The close buttons now say <strong>Close (Esc)</strong>, and the drawer's keyboard shortcuts list Esc and Alt+←.</li>
+<li><strong>No false &quot;Possible job change&quot;.</strong> Opening a saved recruiter's LinkedIn profile could claim she had moved to another company because of an unrelated company link on the page (a post, an ad or a certificate). Now a job change is suggested only when LinkedIn's own &quot;Current company&quot; line or the Experience section shows the new employer, and never while Experience still names the saved one (K26, #456).</li>
+</ul>
+</section>
 <section class="log-ver" id="v1-21-1">
 <h2>Version 1.21.1 <time datetime="2026-11-22">22 November 2026</time></h2>
 <h3>What a bench sales recruiter told us, fixed (22 Nov, N52)</h3>
@@ -806,8 +876,8 @@
       <p>The Chrome extension for bench sales recruiters and US IT staffing teams.</p>
       <a class="btn btn-y btn-sm" href="https://chromewebstore.google.com/detail/benchpilot-recruiter-lead/apmkfnppjohjoiacehfjehcegldkkami">Add to Chrome, free</a>
     </div>
-    <nav class="foot-col" aria-label="Product"><b>Product</b><a href="index.html#how">How it works</a><a href="pricing.html">Pricing</a><a href="index.html#teams">Teams</a><a href="https://chromewebstore.google.com/detail/benchpilot-recruiter-lead/apmkfnppjohjoiacehfjehcegldkkami">Chrome Web Store</a></nav>
-    <nav class="foot-col" aria-label="Help"><b>Help</b><a href="guide/index.html">Playbook</a><a href="help/index.html">Help centre</a><a href="contact.html">Contact us</a></nav>
+    <nav class="foot-col" aria-label="Product"><b>Product</b><a href="index.html#how">How it works</a><a href="pricing.html">Pricing</a><a href="index.html#teams">Teams</a><a href="independent-consultants.html">Independent consultants</a><a href="https://chromewebstore.google.com/detail/benchpilot-recruiter-lead/apmkfnppjohjoiacehfjehcegldkkami">Chrome Web Store</a></nav>
+    <nav class="foot-col" aria-label="Help"><b>Help</b><a href="guide/index.html">Playbook</a><a href="help/index.html">Help centre</a><a href="contact.html">Contact us</a><a href="https://www.linkedin.com/company/benchpilot/" rel="noopener">Follow us on LinkedIn</a></nav>
     <nav class="foot-col" aria-label="Trust"><b>Trust</b><a href="security.html">Security</a><a href="privacy.html">Privacy</a><span>Never clicks or messages on LinkedIn.</span></nav>
     <nav class="foot-col" aria-label="Legal"><b>Legal</b><a href="terms.html">Terms</a><a href="refund.html">Refund policy</a><a href="shipping.html">Shipping &amp; delivery</a></nav>
   </div>

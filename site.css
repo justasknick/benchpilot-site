@@ -12,50 +12,50 @@
 /* ── PART 1: the shared palette (same values as lib/tokens-pages.css) ─────────────────────────────────────────────────── */
 :root{
   color-scheme:light dark;
-  --bpd-purple:       #7357d8;
-  --bpd-purple-hover: #6347c8;
+  --bpd-purple:       #2563eb;
+  --bpd-purple-hover: #1d4ed8;
   --bpd-on-purple:    #ffffff;
-  --bpd-on-purple-2:  #f5f2ff;
+  --bpd-on-purple-2:  #eaf1ff;
   --bpd-yellow:       #ffd84d;
   --bpd-on-yellow:    #1e1a2e;
   --bpd-yellow-soft:  #fff4c7;
-  --bpd-paper:        #f8f7f2;
+  --bpd-paper:        #f6f8fb;
   --bpd-card:         #ffffff;
-  --bpd-ink:          #1e1a2e;
-  --bpd-muted:        #6b6580;
-  --bpd-line:         #e6e3d8;
-  --bpd-field:        #8a839c;
-  --bpd-purple-text:  #6a4fd0;
-  --bpd-purple-soft:  #ece8fb;
+  --bpd-ink:          #0f172a;
+  --bpd-muted:        #475569;
+  --bpd-line:         #e2e8f0;
+  --bpd-field:        #7c889c;
+  --bpd-purple-text:  #1d4ed8;
+  --bpd-purple-soft:  #eff6ff;
   --bpd-danger:       #b83a27;   --bpd-danger-soft: #fbe7e2;
   --bpd-warn:         #8a5a00;   --bpd-warn-soft:   #fff1d6;
   --bpd-ok:           #2a7452;   --bpd-ok-soft:     #e3f3eb;
-  --bpd-focus:        #1e1a2e;
+  --bpd-focus:        #1d4ed8;
   --bpd-focus-on-purple: #ffffff;
   --bpd-stat-bg:      rgba(30, 20, 80, 0.30);
   --bpd-stat-bg-hover: rgba(30, 20, 80, 0.45);
-  --bpd-scrim:        rgba(23, 20, 31, 0.40);
-  --bpd-shadow:       0 18px 50px rgba(30, 26, 46, 0.18);
-  --bpd-card-shadow:  0 1px 0 var(--bpd-line), 0 4px 14px rgba(30, 26, 46, 0.06);
+  --bpd-scrim:        rgba(15, 23, 42, 0.40);
+  --bpd-shadow:       0 18px 50px rgba(15, 23, 42, 0.16);
+  --bpd-card-shadow:  0 1px 2px rgba(15, 23, 42, 0.06);
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bpd-paper:       #17141f;
-    --bpd-card:        #211c2e;
-    --bpd-ink:         #f3f1ea;
-    --bpd-muted:       #a39db8;
-    --bpd-line:        #2e2840;
-    --bpd-field:       #8e88a6;
-    --bpd-purple-text: #a893f2;
-    --bpd-purple-soft: #2d2547;
+    --bpd-paper:       #0f141c;
+    --bpd-card:        #171e2a;
+    --bpd-ink:         #e8edf5;
+    --bpd-muted:       #a3afc2;
+    --bpd-line:        #273244;
+    --bpd-field:       #6d7b91;
+    --bpd-purple-text: #93b4ff;
+    --bpd-purple-soft: #1a2a48;
     --bpd-yellow-soft: #3a3318;
     --bpd-danger:      #f08a73;   --bpd-danger-soft: #3a201b;
     --bpd-warn:        #f2c14e;   --bpd-warn-soft:   #3a2f12;
     --bpd-ok:          #6cc9a0;   --bpd-ok-soft:     #1b3328;
-    --bpd-focus:       #a893f2;
+    --bpd-focus:       #93b4ff;
     --bpd-scrim:       rgba(0, 0, 0, 0.55);
     --bpd-shadow:      0 18px 50px rgba(0, 0, 0, 0.5);
-    --bpd-card-shadow: 0 1px 0 var(--bpd-line), 0 4px 14px rgba(0, 0, 0, 0.35);
+    --bpd-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
   }
 }
 
@@ -704,3 +704,8 @@ ul.trust-grid{list-style:none;margin:0;padding:0}
 .dw-sub span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:420px){.dw-sub span + span{display:none}}
 .legal .eyebrow{color:var(--bpd-purple-text);font-size:12px;line-height:1.4;margin:0 0 14px}
+/* "Jobs for your bench" (N52 item 16): long labels take two lines, as in the real drawer */
+.dw-stats div{white-space:normal;overflow:visible;text-overflow:clip}
+.dw-tabs{gap:10px;align-items:flex-end}
+.dw-tabs span{white-space:normal;line-height:1.25;flex:0 1 auto;min-width:0}
+.dw-tabs span.on{flex:0 0 7.6em}
