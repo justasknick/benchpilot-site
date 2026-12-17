@@ -412,10 +412,21 @@
     var r = await callAdmin(L.metricsBody(dState.days));
     if (mine !== tokens.dash) return;
     if (adminFailed(r)) { $('dash-note').textContent = ''; return; }
-    $('dash-note').textContent = 'Last ' + dState.days + ' days, IST. Charts use server data only (no usage tracking).';
+    dState.loadedAt = Date.now();
+    $('dash-note').textContent = 'Last ' + dState.days + ' days, IST. Charts use server data only (no usage tracking). Updated ' +
+      new Date(dState.loadedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '; refreshes by itself every 5 minutes.';
     renderDashboard(r.body.metrics || r.body);
     loadDashExtras(mine);
   }
+
+  // Keep the Dashboard current without a manual reload (Nick, 17 Dec: "admin panel should always be up to date"): every 5 minutes
+  // while the tab is visible, and at once when the tab comes back after 5 minutes away. Never while the release form is open.
+  function dashVisible() { return !$('view-console').hidden && !$('page-dashboard').hidden && document.visibilityState === 'visible'; }
+  function maybeRefreshDash() {
+    if (L.dashRefreshDue(dState.loadedAt, Date.now(), dashVisible(), !$('rel-form').hidden)) loadDashboard();
+  }
+  setInterval(maybeRefreshDash, 60 * 1000);
+  document.addEventListener('visibilitychange', maybeRefreshDash);
 
   // Signed-in activity and LinkedIn health (admin console v3). Separate calls so the dashboard never waits on them or breaks without them.
   async function loadDashExtras(mine) {
@@ -428,9 +439,9 @@
     renderLinkedin(h.status === 200 && h.body ? h.body : null);
   }
   // ---------- release card (admin v3, batch 3) ----------
-  var relState = { rel: null };
+  var relState = { rel: null, newest: null, auto: false };
   function renderRelease() {
-    var l = L.releaseLines(relState.rel || {});
+    var l = L.releaseLines(relState.rel || {}, relState.newest, relState.auto);
     $('rel-live').textContent = l.live;
     $('rel-review').textContent = l.review;
     $('rel-next').textContent = l.next; $('rel-next').hidden = !l.next;
@@ -440,7 +451,11 @@
   async function loadRelease(mine) {
     var g = await callAdmin(L.settingsBody());
     if (mine !== tokens.dash) return;
-    if (g.status === 200 && g.body && g.body.release) relState.rel = g.body.release;
+    if (g.status === 200 && g.body) {
+      relState.rel = g.body.release || null;
+      relState.newest = g.body.newest_version && g.body.newest_version.version ? g.body.newest_version.version : null;
+      relState.auto = g.body.release_auto === true;
+    }
     renderRelease();
   }
   function setRelFormOpen(open) {
@@ -517,10 +532,15 @@
     var granted = (t.granted_basic | 0) + (t.granted_pro | 0) + (t.granted_solo | 0);
     [
       kpi('Users', L.formatCount(t.users), L.formatCount(t.confirmed) + ' confirmed'),
-      kpi('Active, 7 days', L.formatCount(t.active7), 'signed in'),
-      kpi('Active, 30 days', L.formatCount(t.active30), 'signed in'),
-      kpi('Paid Solo', L.formatCount(t.paid_solo)),
+      // Since migration 0066 "active" means the extension was used that day; "signed in" counts are kept beside it.
+      kpi('Active, 7 days', L.formatCount(t.active7), t.signed_in7 != null ? 'used BenchPilot · ' + L.formatCount(t.signed_in7) + ' signed in' : 'signed in'),
+      kpi('Active, 30 days', L.formatCount(t.active30), t.signed_in30 != null ? 'used BenchPilot · ' + L.formatCount(t.signed_in30) + ' signed in' : 'signed in'),
+      kpi('Paid Solo', L.formatCount(t.paid_solo), 'with a captured payment'),
       kpi('Paid Basic / Pro', L.formatCount((t.paid_basic | 0) + (t.paid_pro | 0)), L.formatCount(t.paid_basic) + ' Basic, ' + L.formatCount(t.paid_pro) + ' Pro (retired)'),
+      t.manual_basic != null || t.manual_pro != null || t.manual_solo != null
+        ? kpi('Owner / manual plans', L.formatCount((t.manual_basic | 0) + (t.manual_pro | 0) + (t.manual_solo | 0)), 'Plan with no payment: ' + L.formatCount(t.manual_solo) + ' Solo, ' + L.formatCount(t.manual_pro) + ' Pro, ' + L.formatCount(t.manual_basic) + ' Basic')
+        : null,
+      L.versionsLine(m.versions_7d) ? kpi('Versions in use, 7 days', L.versionsLine(m.versions_7d).head, L.versionsLine(m.versions_7d).sub) : null,
       kpi('Granted plans', L.formatCount(granted), L.formatCount(t.granted_solo) + ' Solo, ' + L.formatCount(t.granted_pro) + ' Pro, ' + L.formatCount(t.granted_basic) + ' Basic'),
       isOwner() ? kpi('Revenue this month', L.formatRupees(rev.this_month_paise), 'Last month ' + L.formatRupees(rev.last_month_paise)) : null,
       isOwner() ? kpi('Revenue all time', L.formatRupees(rev.all_time_paise), L.formatCount(rev.payments_captured) + ' payments') : null,

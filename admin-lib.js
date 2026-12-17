@@ -883,7 +883,7 @@
 
   // ---------- remote config (S7, migration 0035) ----------
   // Mirrors supabase/functions/_shared/remote-config.js; the server checks everything again.
-  var REMOTE_FEATURES = ['sync', 'team', 'coach']; // the build's FEATURES (BenchPilot-Extension/lib/config.js)
+  var REMOTE_FEATURES = ['sync', 'team', 'coach', 'survey', 'matchcard']; // the build's FEATURES (BenchPilot-Extension/lib/config.js)
   var SITE_PREFIX = 'https://justasknick.github.io/benchpilot-site/';
   var SEVERITIES = ['info', 'warning', 'critical'];
   var MAX_ANNOUNCEMENTS = 5;
@@ -1085,14 +1085,41 @@
 
   // 1.10 release tracker
   function setReleaseBody(v) { return { action: 'set_setting', key: 'release', value: v }; }
-  /** The card lines: live, in review, next, and the retest link (only a github.com/justasknick link is ever returned). */
-  function releaseLines(rel) {
+  /** The card lines: live, in review, next, and the retest link (only a github.com/justasknick link is ever returned).
+   *  newest: the newest extension version users ran in the last 7 days (from get_settings), shown when the live version is not saved.
+   *  auto: true when the server detected "live" from the versions users run (0067), not from a saved value. */
+  function releaseLines(rel, newest, auto) {
     var r = rel && typeof rel === 'object' ? rel : {};
+    var nv = typeof newest === 'string' && VERSION_RE3.test(newest) ? newest : null;
     return {
-      live: r.live ? 'Live v' + r.live + (r.live_since ? ' since ' + formatDate(r.live_since) : '') : 'Live version not set',
+      live: r.live ? 'Live v' + r.live + (r.live_since ? ' since ' + formatDate(r.live_since) : '') +
+        (auto === true ? ' (detected: users run it)' : '')
+        : 'Live version not set: save it with Edit' + (nv ? ' (newest in use: v' + nv + ')' : ''),
       review: r.in_review ? 'In review v' + r.in_review + (r.submitted_on ? ' since ' + formatDate(r.submitted_on) : '') : 'Nothing in review',
       next: r.next ? 'Next: ' + r.next : '',
       retest: typeof r.retest_url === 'string' && RETEST_RE.test(r.retest_url) ? r.retest_url : null
+    };
+  }
+  /** Auto-refresh of the Dashboard: due when the tab is visible, nothing is being edited and the last load is old enough. */
+  var DASH_REFRESH_MS = 5 * 60 * 1000;
+  function dashRefreshDue(lastMs, nowMs, visible, editing) {
+    if (!visible || editing) return false;
+    if (!Number.isFinite(lastMs)) return true;
+    return nowMs - lastMs >= DASH_REFRESH_MS;
+  }
+  /** The "versions in use" card from bp_admin_metrics.versions_7d ([{version, users}], newest first).
+   *  Returns null when there is nothing valid to show (no extension has sent its version yet). */
+  function versionsLine(list) {
+    if (!Array.isArray(list)) return null;
+    var ok = list.filter(function (v) {
+      return v && typeof v.version === 'string' && VERSION_RE3.test(v.version) && Number.isFinite(Number(v.users)) && Number(v.users) > 0;
+    });
+    if (!ok.length) return null;
+    var total = ok.reduce(function (a, v) { return a + Number(v.users); }, 0);
+    return {
+      head: 'v' + ok[0].version,
+      sub: ok.slice(0, 4).map(function (v) { return 'v' + v.version + ': ' + formatCount(Number(v.users)); }).join(', ') +
+        (ok.length > 4 ? ', ' + (ok.length - 4) + ' more' : '') + ' (' + formatCount(total) + ' users)'
     };
   }
   /** The release form (all strings). Blank optional fields become null. Same rules as the server. */
@@ -1420,7 +1447,7 @@
     planSegments: planSegments, funnelSteps: funnelSteps,
     TODO_REF_RE: TODO_REF_RE, feedbackLinksBody: feedbackLinksBody, setFeedbackLinkBody: setFeedbackLinkBody, validateLinkForm: validateLinkForm, linkChipText: linkChipText, linksById: linksById,
     ERROR_GROUP_HEAD_LINKED: ERROR_GROUP_HEAD_LINKED, errorGroupRowsLinked: errorGroupRowsLinked,
-    setReleaseBody: setReleaseBody, releaseLines: releaseLines, validateReleaseForm: validateReleaseForm, RETEST_RE: RETEST_RE,
+    setReleaseBody: setReleaseBody, releaseLines: releaseLines, versionsLine: versionsLine, dashRefreshDue: dashRefreshDue, DASH_REFRESH_MS: DASH_REFRESH_MS, validateReleaseForm: validateReleaseForm, RETEST_RE: RETEST_RE,
     scheduleDeleteBody: scheduleDeleteBody, cancelDeleteBody: cancelDeleteBody, pendingDeletionsBody: pendingDeletionsBody, scheduleDeleteText: scheduleDeleteText,
     deleteNowText: deleteNowText, deletionBanner: deletionBanner,
     noteSessionBody: noteSessionBody, adminSessionsBody: adminSessionsBody, shortUserAgent: shortUserAgent, sessionRows: sessionRows, SESSION_HEAD: SESSION_HEAD,

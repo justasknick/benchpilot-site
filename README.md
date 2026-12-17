@@ -2,13 +2,14 @@
 
 Static site (HTML + one CSS file + one small script). No build step, no frameworks. The only network request is the password-reset page talking to your Supabase project. Hosted free on GitHub Pages.
 
-Files: `index.html`, `privacy.html`, `terms.html`, `refund.html`, `contact.html`, `shipping.html`, `verified.html`, `reset-password.html`, `404.html`, `styles.css`, `assets/logo-mark.svg` (BenchPilot mark, copied from the extension), `assets/fonts/*.woff2` (Familjen Grotesk, IBM Plex Sans, IBM Plex Mono; SIL Open Font License, copied from the extension), `assets/reset-password.js`, `assets/verified.js`.
+Files: `index.html`, `privacy.html`, `terms.html`, `refund.html`, `contact.html`, `shipping.html`, `verified.html`, `reset-password.html`, `404.html`, `pricing.html`, `site.css` (public pages), `styles.css` (admin), `assets/logo-mark.svg` (BenchPilot mark, copied from the extension), `assets/fonts/*.woff2` (Familjen Grotesk, IBM Plex Sans, IBM Plex Mono; SIL Open Font License, copied from the extension), `assets/reset-password.js`, `assets/verified.js`.
 
-## Home page (23 Oct 2026)
+## Design and structure (14 Nov 2026)
 
-- `index.html` uses `site.css` and `site.js`; the other public pages use `site.css` too. `styles.css` and `admin.css` are kept for the admin console.
-- Design "Brand field": purple hero, Inter Tight + Inter in `assets/fonts/`, drawn graphics only.
-- **No product screenshots, product film or live demos on the website** (Nick, 23 Oct 2026). The hero film project stays in `marketing/website-film/` for other uses.
+- **One product, one website.** Every public page uses `site.css` (the extension's `--bpd-*` palette, copied in PART 1 and checked by `test/tokens.test.js`; Familjen Grotesk, IBM Plex Sans and IBM Plex Mono in `assets/fonts/`). Dark mode follows the system. `styles.css` and `admin.css` are the admin console only.
+- **Header and footer** come from `scripts/site-chrome.mjs`: edit them there and run `node scripts/site-chrome.mjs` (the test fails when a page's chrome is out of date). The playbook (`scripts/build-guides.mjs`) and the changelog (`scripts/build-changelog.mjs`, noindex until Nick publishes it) use the same chrome.
+- **Pages:** home (`index.html`, with the For teams section `#teams`), `pricing.html` (Free · Solo · Team in three sizes; prices from `assets/currency.js`, checked against the server plan table), `security.html` and `help/` (noindex drafts, linked from the nav), the playbook, legal pages. `team.html` is a noindex redirect to `pricing.html#team`.
+- **Product visuals are HTML/CSS mocks with sample data** (fictional names, `example.com` emails), per the production design brief; no screenshots, film or LinkedIn branding.
 
 ## 1. Replace the placeholders first
 
@@ -43,7 +44,7 @@ In the developer dashboard listing, use:
 - **Privacy policy URL:** `https://<your-username>.github.io/benchpilot/privacy.html`
 - Also useful: support URL `https://<your-username>.github.io/benchpilot/` and, in the extension's `lib/config.js`, set `WEBSITE_URL` to the homepage.
 
-`verified.html` and `reset-password.html` are the pages Supabase sends people to after they confirm their email or click "reset password". Add their addresses in Supabase (see `docs/SETUP_ACCOUNTS.md`, Part A).
+`verified.html` and `reset-password.html` are the pages Supabase sends people to after they confirm their email or click "reset password". Add their addresses in Supabase (see `docs/setup/SETUP_ACCOUNTS.md`, Part A).
 
 ## 4. Checklist
 
